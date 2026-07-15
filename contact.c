@@ -9,11 +9,34 @@
 void listContacts(AddressBook *addressBook) 
 {
     // Sort contacts based on the chosen criteria
+    
+    printContact(addressBook);
+    int option = 0;
+    printf("Enter the field option to sort[press any key to skip]\n1.Name\t2.Phone\t3.Email\nOption : ");
+    scanf("%d", &option);
+    
 
-    printf("S. No\tName\tPhone Number\tE-mail\n");
-    for(int i = 0; i < addressBook->contactCount ; i++){
-        printf("%d.\t%s\t%s\t%s\n",i+1, addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);  
+    switch (option)
+    {
+    case 1:
+        qsort(addressBook->contacts,addressBook->contactCount,sizeof(Contact),compareByName);
+        printContact(addressBook);
+        break;
+    case 2:
+        qsort(addressBook->contacts,addressBook->contactCount,sizeof(Contact),compareByPhone);
+        printContact(addressBook);
+        break;
+    case 3:
+        qsort(addressBook->contacts,addressBook->contactCount,sizeof(Contact),compareByEmail);
+        printContact(addressBook);
+        break;
+    default:
+        printf("Invalid Option ... Loading Main Menu");
+        break;
     }
+
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
 }
 
 void initialize(AddressBook *addressBook) {
@@ -37,7 +60,14 @@ void createContact(AddressBook *addressBook)
     getchar();
 
     getInputToCreateContact(addressBook->contacts[addressBook->contactCount].name, "Enter the name: ", 'n');
-    getInputToCreateContact(addressBook->contacts[addressBook->contactCount].phone, "Enter the phone number: ", 'p');
+
+    char phone[100];
+    do{
+        getInputToCreateContact(phone, "Enter the phone number: ", 'p');
+    }while(!isNumberUnique(addressBook, phone));
+
+    strcpy(addressBook->contacts[addressBook->contactCount].phone, phone);
+
     getInputToCreateContact(addressBook->contacts[addressBook->contactCount].email, "Enter the email: ", 'e');
     
     printf("A new conatact was added with name %s", addressBook->contacts[addressBook->contactCount].name);
@@ -47,71 +77,25 @@ void createContact(AddressBook *addressBook)
 int searchContact(AddressBook *addressBook) 
 {
     /* Define the logic for search */
-    printf("Enter the below options to find the contact\n");
-    printf("1. Name\n2.Phone Number\n3.Email\nOption : ");
-    int option;
-    scanf("%d", &option);
     int c;
     while ((c = getchar()) != '\n' && c != EOF);
 
-    do{
+    printf("Enter any feilds to search the conatct [Name/Phone/e-mail] : ");
+    char feild[100];  
+    scanf("%99[^\n]",feild);
 
-        switch (option)
+    for(int i = 0 ; i < addressBook->contactCount ; i++){
+        
+        if(strcmp(addressBook->contacts[i].email, feild) == 0  || strcmp(addressBook->contacts[i].phone, feild) == 0 || strcmp(addressBook->contacts[i].name, feild) == 0)
         {
-            case 1:
-                printf("Enter the name : ");
-                char name[50];
-                
-                scanf("%49[^\n]",name);
-                printf("%s", name);
-                for(int i = 0 ; i < addressBook->contactCount ; i++){
-                    
-                    if(strcmp(addressBook->contacts[i].name, name) == 0){
-                        printf("Contact found !\n");
-                        printf("%d.\t%s\t%s\t%s\n",i+1, addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);
-                        return i; 
-                    }
-                }
-                printf("Contact not found !");
-                return -1;
-                break;
-            case 2:
-                printf("Enter the phone : ");
-                char phone[50];
-            
-                scanf("%49[^\n]",phone);
-                for(int i = 0 ; i < addressBook->contactCount ; i++){
-                    
-                    if(strcmp(addressBook->contacts[i].phone, phone) == 0){
-                        printf("Contact found !\n");
-                        printf("%d.\t%s\t%s\t%s\n",i+1, addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);
-                        return i;
-                    }
-                }
-                printf("Contact not found !");
-                return -1;
-                break;
-            case 3:
-                printf("Enter the email : ");
-                char email[50];
-                
-                scanf("%49[^\n]",email);
-                for(int i = 0 ; i < addressBook->contactCount ; i++){
-                    
-                    if(strcmp(addressBook->contacts[i].email, email) == 0){
-                        printf("Contact found !\n");
-                        printf("%d.\t%s\t%s\t%s\n",i+1, addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);
-                        return i;
-                    }
-                }
-                printf("Contact not found !");
-                return -1;
-                break;
-            default:
-                printf("Invalid option, please select from numbers 1-3");
-                break;
+            printf("Contact found !\n");
+            printf("%d.\t%s\t%s\t%s\n",i+1, addressBook->contacts[i].name, addressBook->contacts[i].phone, addressBook->contacts[i].email);
+            return i;
         }
-    }while(option != 4);
+    }
+    printf("Contact not found !");
+    return 0;
+
 }
 
 void editContact(AddressBook *addressBook){
@@ -236,4 +220,56 @@ int isEmailValid(char* feild){
         i++;
     }
     return (atPosition != -1) && (dotPosition > atPosition); 
+}
+
+int isNumberUnique(AddressBook *addressBook, char* phone){
+
+    for(int i = 0 ; i < addressBook->contactCount ; i++){  
+        if(strcmp(addressBook->contacts[i].phone, phone) == 0){
+                printf("Phone Number exists, please enter unique number !\n");
+                return 0;
+        }
+    }
+    return 1;
+}
+
+void printLine(int n){
+    for(int i=0; i< n; i++){printf("-");}
+    printf("\n");
+}
+
+int compareByName(const void *a, const void *b){
+    Contact *ca = (Contact *)a;
+    Contact *cb = (Contact *)b;
+    return strcmp(ca->name, cb->name);
+}
+int compareByPhone(const void *a, const void *b){
+    Contact *ca = (Contact *)a;
+    Contact *cb = (Contact *)b;
+    return strcmp(ca->phone, cb->phone);
+}
+int compareByEmail(const void *a, const void *b){
+    Contact *ca = (Contact *)a;
+    Contact *cb = (Contact *)b;
+    return strcmp(ca->email, cb->email);
+}
+
+
+void printContact(AddressBook *addressBook){
+    printLine(70);
+    printf("%-*s%-*s%-*s%-*s\n",
+        5,  "S.No",
+        20,  "Name",
+        15, "Phone",
+        30, "Email");
+    printLine(70);
+    
+    for(int i = 0; i < addressBook->contactCount; i++){
+        printf("%-*d%-*s%-*s%-*s\n",
+            5, i+1,
+            20,  addressBook->contacts[i].name,
+            15, addressBook->contacts[i].phone,
+            30, addressBook->contacts[i].email);
+    }
+    printLine(70);
 }
