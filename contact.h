@@ -27,5 +27,11 @@ void getInputToCreateContact(char *, char *, char);
 int isInputValid(char *, char, char*);
 int isString(char*);
 int isNumber(char*);
+int isNumberUnique(AddressBook *addressBook, char* );
 int isEmailValid(char*);
+void printLine(int);
+int compareByName(const void *, const void *);
+int compareByPhone(const void *, const void *);
+int compareByEmail(const void *, const void *);
+void printContact(AddressBook *addressBook);
 #endif
