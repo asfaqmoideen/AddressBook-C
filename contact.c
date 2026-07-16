@@ -132,12 +132,14 @@ void editContact(AddressBook *addressBook){
     getInputToEditContact(addressBook->contacts[result].name,  "Enter name [enter to skip]\n", 'n');
     
 
-    char phone[100];
-    do{
-        getInputToEditContact(phone, "Enter phone [enter to skip]\n", 'p');
-    }while(!isNumberUnique(addressBook, phone));
+    char phone[100] = "";
 
-    strcpy(addressBook->contacts[result].phone, phone);
+    getInputToEditContact(phone, "Enter phone [Enter to skip]\n", 'p');
+
+    if (strlen(phone) != 0 && isNumberUnique(addressBook, phone))
+    {
+        strcpy(addressBook->contacts[result].phone, phone);
+    }
 
     getInputToEditContact(addressBook->contacts[result].email, "Enter email [enter to skip]\n", 'e');
     
@@ -311,6 +313,9 @@ int isEmailValid(char* feild){
 /// @return 1 if valid, 0 if not
 int isNumberUnique(AddressBook *addressBook, char* phone){
 
+    if(strlen(phone) == 0){
+        return 0;
+    }
     for(int i = 0 ; i < addressBook->contactCount ; i++){  
         if(strcmp(addressBook->contacts[i].phone, phone) == 0){
                 printf("Phone Number exists, please enter unique number !\n");
