@@ -19,7 +19,13 @@ int main()
     	printf("6. Save and Exit\n");		
         printf("7. Exit\n");
         printf("Enter your choice: ");
-        scanf("%d", &choice);
+
+        if (scanf("%d", &choice) != 1){
+            printf("Invalid choice! Please enter a number.\n");
+            while (getchar() != '\n');
+            continue;
+        }
+        
         switch (choice) 
         {
             case 1:
@@ -44,8 +50,8 @@ int main()
             case 7:
                 printf("Exiting without saving...\n");
                 break;
-            default:
-                printf("Invalid choice. Please try again.\n");
+            // default:
+            //     printf("Invalid choice. Please try again.\n");
                 
         }
     } while (choice != 6 && choice != 7 );
