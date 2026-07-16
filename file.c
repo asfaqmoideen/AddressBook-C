@@ -1,6 +1,10 @@
 #include <stdio.h>
 #include "file.h"
 
+
+
+/// @brief Saves the contacts to  the file by using FILE write operations
+/// @param addressBook 
 void saveContactsToFile(AddressBook *addressBook) {
     
     FILE *file;
@@ -23,6 +27,8 @@ void saveContactsToFile(AddressBook *addressBook) {
     fclose(file);           
 }
 
+/// @brief Loads the conacts from the file using FILE read operations
+/// @param addressBook 
 void loadContactsFromFile(AddressBook *addressBook) {
       
     FILE *file;

@@ -20,7 +20,6 @@ int main()
         printf("7. Exit\n");
         printf("Enter your choice: ");
         scanf("%d", &choice);
-        
         switch (choice) 
         {
             case 1:
@@ -47,6 +46,7 @@ int main()
                 break;
             default:
                 printf("Invalid choice. Please try again.\n");
+                
         }
     } while (choice != 6 && choice != 7 );
     

@@ -22,7 +22,7 @@ void listContacts(AddressBook *addressBook);
 void initialize(AddressBook *addressBook);
 void saveContactsToFile(AddressBook *AddressBook);
 
-void getInputToEditContact(char *, char *);
+void getInputToEditContact(char *, char *, char);
 void getInputToCreateContact(char *, char *, char);
 int isInputValid(char *, char, char*);
 int isString(char*);
